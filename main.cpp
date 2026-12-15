@@ -3,6 +3,8 @@
 #include "NPC.h"
 using namespace std;
 
+void Encounter();
+
 int main() {
 
 	srand(time(NULL));
@@ -31,8 +33,26 @@ int main() {
 	string options2[3]{ villagerDialogues[dialogueRand1], villagerDialogues[dialogueRand2], villagerDialogues[dialogueRand3] };
 	villager2.SetDialogueOptions(options2);
 
+	Encounter();
 	cout << "You encounter two villagers!" << endl;
 	villager1.Talk(player);
 	villager2.Talk(player);
+
+	cout << "What do you do?" << endl;
 	return 0;
+}
+
+void Encounter() {
+	const int type = rand() % 3;
+	switch(type) {
+	case 0:
+		cout << "You encounter a villager!";
+		break;
+	case 1:
+		cout << "You encounter a thief!";
+		break;
+	case 2:
+		cout << "You encounter a merchant!";
+		break;
+	}
 }
