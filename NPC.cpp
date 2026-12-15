@@ -1,5 +1,4 @@
 #include "NPC.h"
-#include <iostream>
 
 using namespace std;
 
@@ -7,7 +6,26 @@ NPC::NPC(string name, string dialogue[3]) : m_name(name), m_dialogue(dialogue[0]
 
 }
 NPC::NPC(string name) : m_name(name) {
-
+	string dls[3];
+	GenerateDialogue(dls);
+	m_dialogue[0] = dls[0];
+	m_dialogue[1] = dls[1];
+	m_dialogue[2] = dls[2];
+}
+NPC::NPC() : m_name(GenerateName()) {
+	string dls[3];
+	GenerateDialogue(dls);
+	m_dialogue[0] = dls[0];
+	m_dialogue[1] = dls[1];
+	m_dialogue[2] = dls[2];
+};
+string NPC::GenerateName() {
+	return "NPC";
+}
+void NPC::GenerateDialogue(string dls[3]) {
+	dls[0] = "Hi";
+	dls[1] = "Hello";
+	dls[2] = "Bye";
 }
 void NPC::SetDialogueOptions(string dialogue[3]) {
 	m_dialogue[0] = dialogue[0];
