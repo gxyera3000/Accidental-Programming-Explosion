@@ -12,9 +12,9 @@ int main() {
 	cin >> name;
 
 	Player player(name);
-	string villagerNames[10]{ "Jason", "Goldthorpe the Grand", "Julia the Jealous", "Tim", "Evie", "Tom", "Pania","Maximus","Cat","Palankit" };
+	string villagerNames[10]{ "Jason", "Goldthorpe the Grand", "Julia", "Tim", "Evie", "Tom", "Pania","Maximus","Cat","Palankit" };
 	string villagerDialogues[10]{ "Every time I see you I feel sick.", "Please leave.", "I am a villager, treat me with due respect.", "Hi " + player.GetName() + ". I love meeting you.", "I was looking for my pet parrot, are you?", "Please tell me the well won't run dry again!", "Psst. The other villager is a liar.", "Is that you, Emerelda the Seer?", "What was that? You want me to steal your money?", "How dare you disrespect me with your presence, you donut." };
-	
+	//An extra comment
 	int nameRand = rand() % 10;
 	int dialogueRand1 = rand() % 10;
 	int dialogueRand2 = rand() % 10;
